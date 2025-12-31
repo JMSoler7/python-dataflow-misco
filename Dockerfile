@@ -8,21 +8,9 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Copy dependency definition
-COPY pyproject.toml ./
-
-# Install dependencies
-RUN pip install --upgrade pip \
-    && pip install -e ".[dev]"
-
-# Copy source code
-COPY src ./src
-
-# Copy raw data
-COPY data ./data
-
-# Copy test suite
-COPY tests ./tests
+RUN pip install --upgrade \
+    pip \
+    pipenv
 
 ENV PYTHONPATH=/app/src
 

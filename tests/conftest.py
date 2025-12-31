@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import create_engine, text
 
 
-DATABASE_URL = "postgresql://user:password@db_test:5432/test_db"
+DATABASE_URL = "postgresql://user:password@db:5432/db"
 
 
 @pytest.fixture(scope="session")
